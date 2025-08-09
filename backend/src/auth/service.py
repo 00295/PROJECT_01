@@ -54,6 +54,7 @@ async def change_validation(email: str):
             update(User)
             .where(User.email == email) # ищем пользователя по емайл
             .values(verification = True) # и меняем тому кого нашли валидатион на тру
+            .values(token = None) 
             )
         await session.execute(stmt)
         await session.commit()
